@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KREMOD</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+:root{
+  --cream:#f2ede4;--parch:#e8e0d0;--sand:#d4c8b0;
+  --wine:#6b1f2a;--wine-lt:#8c2e3c;
+  --bronze:#a07840;--bronze-lt:#c09450;
+  --ink:#1a1410;--mid:#5a5248;--light:#f8f4ee;
+}
+body{background:var(--light);color:var(--ink);font-family:'Jost',sans-serif;font-weight:300;overflow-x:hidden;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;background:rgba(248,244,238,.95);backdrop-filter:blur(14px);border-bottom:1px solid rgba(160,120,64,.18);display:flex;align-items:center;justify-content:space-between;padding:1rem 1.5rem;}
+.nav-logo{font-family:'Playfair Display',serif;font-weight:900;font-size:1.4rem;letter-spacing:.2em;color:var(--ink);text-decoration:none;}
+.nav-links{display:flex;gap:2rem;list-style:none;}
+.nav-links a{font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mid);text-decoration:none;transition:color .25s;}
+.nav-links a:hover{color:var(--wine);}
+.nav-cta{font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;background:var(--wine);color:#fff;padding:.5rem 1.2rem;text-decoration:none;white-space:nowrap;}
+
+/* HERO */
+#hero{display:grid;grid-template-columns:1fr 1fr;min-height:100vh;padding-top:60px;}
+.hero-panel{position:relative;overflow:hidden;min-height:50vh;}
+.hero-panel img{width:100%;height:100%;object-fit:cover;display:block;}
+.hero-panel-overlay{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:2.5rem 2rem;}
+.hero-panel--women .hero-panel-overlay{background:linear-gradient(to top,rgba(107,31,42,.85),transparent 60%);}
+.hero-panel--men .hero-panel-overlay{background:linear-gradient(to top,rgba(26,20,16,.85),transparent 60%);}
+.panel-label{font-size:.58rem;letter-spacing:.35em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-bottom:.5rem;}
+.panel-title{font-family:'Playfair Display',serif;font-size:clamp(1.6rem,3vw,3rem);font-weight:700;color:#fff;line-height:1.05;}
+.panel-title em{font-style:italic;font-weight:400;}
+.panel-cta{display:inline-block;margin-top:1rem;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:#fff;border-bottom:1px solid rgba(255,255,255,.4);padding-bottom:.2rem;text-decoration:none;}
+.hero-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:10;text-align:center;pointer-events:none;}
+.hero-center-logo{font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(1rem,2vw,1.8rem);letter-spacing:.4em;color:#fff;background:var(--wine);padding:.7rem 1.4rem;}
+.hero-center-bar{width:1px;height:40px;background:rgba(255,255,255,.3);margin:.5rem auto;}
+.hero-center-sub{font-size:.55rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.6);}
+
+/* MARQUEE */
+.marquee-wrap{overflow:hidden;background:var(--parch);border-top:1px solid var(--sand);border-bottom:1px solid var(--sand);padding:.75rem 0;}
+.marquee-track{display:flex;gap:2.5rem;width:max-content;animation:marquee 26s linear infinite;}
+.marquee-item{font-family:'Playfair Display',serif;font-style:italic;font-size:.95rem;color:var(--bronze);white-space:nowrap;}
+.marquee-sep{color:var(--sand);align-self:center;font-size:.5rem;}
+@keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+/* SECTIONS */
+.section-label{font-size:.58rem;letter-spacing:.35em;text-transform:uppercase;color:var(--wine);margin-bottom:.8rem;}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(1.6rem,3vw,3rem);font-weight:700;line-height:1.1;}
+.section-title em{font-style:italic;font-weight:400;color:var(--wine);}
+
+/* COLLECTIONS */
+#collections{padding:4rem 2rem;}
+.coll-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:2.5rem;flex-wrap:wrap;gap:1rem;}
+.coll-tabs{display:flex;flex-wrap:wrap;gap:4px;}
+.tab{padding:.45rem 1.2rem;font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;background:none;border:1px solid var(--sand);color:var(--mid);cursor:pointer;font-family:'Jost',sans-serif;transition:all .25s;}
+.tab.active,.tab:hover{background:var(--wine);color:#fff;border-color:var(--wine);}
+.coll-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;}
+.ccard{position:relative;overflow:hidden;background:var(--parch);}
+.ccard-img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;transition:transform .8s;filter:saturate(.88);}
+.ccard:hover .ccard-img{transform:scale(1.05);filter:saturate(1.1);}
+.ccard-body{position:absolute;bottom:0;left:0;right:0;padding:1.2rem 1rem;background:linear-gradient(to top,rgba(26,20,16,.9),transparent);}
+.ccard-tag{font-size:.52rem;letter-spacing:.25em;text-transform:uppercase;color:var(--bronze-lt);margin-bottom:.25rem;}
+.ccard-name{font-family:'Playfair Display',serif;font-size:1rem;color:#fff;}
+.ccard-price{font-size:.68rem;color:rgba(255,255,255,.5);margin-top:.15rem;}
+.ccard--wide{grid-column:span 2;}
+.ccard--wide .ccard-img{aspect-ratio:16/9;}
+
+/* BRAND STRIP */
+.brand-strip{background:var(--wine);padding:3rem 2rem;display:flex;justify-content:space-around;align-items:center;flex-wrap:wrap;gap:2rem;}
+.bs-item{text-align:center;}
+.bs-num{font-family:'Playfair Display',serif;font-size:2.8rem;font-weight:700;color:#fff;line-height:1;}
+.bs-label{font-size:.58rem;letter-spacing:.25em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-top:.5rem;}
+
+/* EDITORIAL */
+#editorial{display:flex;flex-direction:column;}
+.ed-img{overflow:hidden;min-height:320px;}
+.ed-img img{width:100%;height:100%;object-fit:cover;display:block;min-height:320px;filter:sepia(8%);}
+.ed-text{background:var(--cream);padding:3rem 2rem;}
+.ed-quote{font-family:'Playfair Display',serif;font-size:clamp(1.2rem,2.5vw,1.8rem);font-style:italic;line-height:1.5;border-left:3px solid var(--wine);padding-left:1.5rem;}
+.ed-body{font-size:.88rem;line-height:1.85;color:var(--mid);margin-top:1.5rem;}
+.ed-sign{margin-top:2rem;font-family:'Playfair Display',serif;font-style:italic;font-size:1.2rem;color:var(--wine);}
+.ed-sign small{display:block;font-style:normal;font-family:'Jost',sans-serif;font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--mid);margin-top:.25rem;}
+
+/* FEATURED */
+#featured{padding:4rem 2rem;background:var(--parch);}
+.feat-header{text-align:center;margin-bottom:3rem;}
+.feat-grid{display:flex;flex-direction:column;gap:3rem;}
+.feat-card{display:flex;flex-direction:column;gap:1.5rem;}
+.feat-card-img{position:relative;overflow:hidden;}
+.feat-card-img img{width:100%;height:280px;object-fit:cover;object-position:top;display:block;filter:sepia(6%);}
+.feat-badge{position:absolute;bottom:.8rem;left:.8rem;background:var(--wine);color:#fff;font-size:.5rem;letter-spacing:.18em;text-transform:uppercase;padding:.25rem .7rem;}
+.feat-gender{font-size:.55rem;letter-spacing:.25em;text-transform:uppercase;color:var(--bronze);margin-bottom:.5rem;}
+.feat-name{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;line-height:1.1;}
+.feat-name em{font-style:italic;font-weight:400;}
+.feat-desc{font-size:.82rem;line-height:1.7;color:var(--mid);margin-top:.8rem;}
+.feat-price{font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--wine);margin-top:.9rem;}
+.feat-actions{display:flex;flex-direction:column;gap:.5rem;margin-top:1.2rem;}
+.btn-wine{background:var(--wine);color:#fff;padding:.7rem 1.4rem;font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;text-align:center;display:block;transition:background .25s;}
+.btn-wine:hover{background:var(--wine-lt);}
+.btn-outline-w{border:1px solid var(--wine);color:var(--wine);padding:.7rem 1.4rem;font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;text-align:center;display:block;transition:all .25s;}
+.btn-outline-w:hover{background:var(--wine);color:#fff;}
+
+/* LOOKBOOK */
+#lookbook{padding:4rem 2rem;background:var(--light);}
+.look-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:2rem;}
+.look-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.6rem;}
+.look-item{position:relative;overflow:hidden;}
+.look-item img{width:100%;aspect-ratio:2/3;object-fit:cover;display:block;filter:sepia(5%);transition:transform .6s,filter .4s;}
+.look-item:hover img{transform:scale(1.08);filter:sepia(0%);}
+
+/* NEWSLETTER */
+#newsletter{background:var(--wine);padding:4rem 2rem;text-align:center;position:relative;overflow:hidden;}
+.nl-inner{position:relative;z-index:1;max-width:520px;margin:0 auto;}
+.nl-label{font-size:.58rem;letter-spacing:.32em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:.8rem;}
+.nl-title{font-family:'Playfair Display',serif;font-size:clamp(1.6rem,4vw,2.8rem);font-weight:700;color:#fff;line-height:1.15;}
+.nl-title em{font-style:italic;font-weight:400;}
+.nl-sub{font-size:.84rem;color:rgba(255,255,255,.55);margin-top:1rem;line-height:1.7;}
+.nl-form{display:flex;flex-direction:column;margin-top:2rem;gap:.5rem;}
+.nl-form input{background:transparent;border:1px solid rgba(255,255,255,.28);outline:none;padding:.9rem 1.2rem;font-size:.78rem;color:#fff;font-family:'Jost',sans-serif;width:100%;}
+.nl-form input::placeholder{color:rgba(255,255,255,.3);}
+.nl-form button{background:#fff;color:var(--wine);border:none;padding:.9rem;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;font-family:'Jost',sans-serif;font-weight:500;cursor:pointer;width:100%;}
+
+/* FOOTER */
+footer{background:var(--ink);padding:3rem 2rem 2rem;}
+.footer-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;padding-bottom:2.5rem;border-bottom:1px solid rgba(255,255,255,.07);}
+.f-logo{font-family:'Playfair Display',serif;font-weight:900;font-size:1.6rem;letter-spacing:.2em;color:var(--cream);display:block;text-decoration:none;margin-bottom:.8rem;}
+.f-tag{font-size:.78rem;color:rgba(255,255,255,.35);line-height:1.75;}
+.footer-col h4{font-size:.55rem;letter-spacing:.3em;text-transform:uppercase;color:var(--wine);margin-bottom:1.2rem;}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:.6rem;}
+.footer-col a{font-size:.78rem;color:rgba(255,255,255,.35);text-decoration:none;transition:color .25s;}
+.footer-col a:hover{color:var(--cream);}
+.footer-bottom{display:flex;flex-direction:column;gap:.5rem;padding-top:1.5rem;text-align:center;}
+.footer-copy{font-size:.6rem;color:rgba(255,255,255,.2);}
+
+/* DESKTOP overrides */
+@media(min-width:768px){
+  nav{padding:1.4rem 3rem;}
+  .nav-logo{font-size:1.65rem;letter-spacing:.24em;}
+  #hero{position:relative;min-height:100vh;}
+  .hero-panel{min-height:100vh;}
+  .hero-center{display:block;}
+  .coll-grid{grid-template-columns:repeat(4,1fr);}
+  .ccard--wide{grid-column:span 2;}
+  .ccard--wide .ccard-img{aspect-ratio:16/9;}
+  #editorial{flex-direction:row;min-height:80vh;}
+  .ed-img{flex:1;}
+  .ed-text{flex:1;padding:5rem 4rem;display:flex;flex-direction:column;justify-content:center;}
+  #featured{padding:6rem 4rem;}
+  .feat-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;}
+  .feat-card{flex-direction:row;align-items:center;gap:2.5rem;}
+  .feat-card-img img{height:auto;}
+  #lookbook{padding:6rem 4rem;}
+  .look-grid{grid-template-columns:repeat(5,1fr);}
+  .brand-strip{padding:4rem 5rem;justify-content:space-around;}
+  .nl-form{flex-direction:row;border:1px solid rgba(255,255,255,.28);gap:0;}
+  .nl-form input{border:none;flex:1;}
+  .nl-form button{width:auto;padding:.9rem 2rem;}
+  footer{padding:4rem 4rem 2.5rem;}
+  .footer-grid{grid-template-columns:2fr 1fr 1fr 1fr;}
+  .footer-bottom{flex-direction:row;justify-content:space-between;text-align:left;}
+}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:none;}}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+@keyframes zoomOut{from{transform:scale(1.06);}to{transform:scale(1);}}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s ease;}
+.reveal.in{opacity:1;transform:none;}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">KREMOD</a>
+  <ul class="nav-links">
+    <li><a href="#collections">Colecciones</a></li>
+    <li><a href="#editorial">Filosof&iacute;a</a></li>
+    <li><a href="#featured">Destacados</a></li>
+    <li><a href="#lookbook">Lookbook</a></li>
+  </ul>
+  <a href="#" class="nav-cta">Entrar</a>
+</nav>
+
+<section id="hero">
+  <div class="hero-panel hero-panel--women">
+    <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?w=900&q=85&fit=crop&crop=top" alt="Mujer KREMOD">
+    <div class="hero-panel-overlay">
+      <p class="panel-label">Colecci&oacute;n Mujer &middot; SS 2026</p>
+      <h2 class="panel-title"><em>Femme</em><br>Absolue</h2>
+      <a href="#collections" class="panel-cta">Explorar &rarr;</a>
+    </div>
+  </div>
+  <div class="hero-panel hero-panel--men">
+    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=900&q=85&fit=crop&crop=top" alt="Hombre KREMOD">
+    <div class="hero-panel-overlay">
+      <p class="panel-label">Colecci&oacute;n Hombre &middot; SS 2026</p>
+      <h2 class="panel-title"><em>Homme</em><br>Moderne</h2>
+      <a href="#collections" class="panel-cta">Explorar &rarr;</a>
+    </div>
+  </div>
+  <div class="hero-center">
+    <div class="hero-center-logo">KREMOD</div>
+    <div class="hero-center-bar"></div>
+    <p class="hero-center-sub">SS &middot; 2026</p>
+  </div>
+</section>
+
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">Haute Couture</span><span class="marquee-sep">&loz;</span>
+    <span class="marquee-item">Femme &amp; Homme</span><span class="marquee-sep">&loz;</span>
+    <span class="marquee-item">Savoir-faire Artisanal</span><span class="marquee-sep">&loz;</span>
+    <span class="marquee-item">Dise&ntilde;o Atemporal</span><span class="marquee-sep">&loz;</span>
+    <span class="marquee-item">Edici&oacute;n Limitada</span><span class="marquee-sep">&loz;</span>
+    <span class="marquee-item">Par&iacute;s &middot; Mil&aacute;n &middot; Madrid</span><span class="marquee-sep">&loz;</span>
+    <span class="marquee-item">Haute Couture</span><span class="marquee-sep">&loz;</span>
+    <span class="marquee-item">Femme &amp; Homme</span><span class="marquee-sep">&loz;</span>
+    <span class="marquee-item">Savoir-faire Artisanal</span><span class="marquee-sep">&loz;</span>
+    <span class="marquee-item">Dise&ntilde;o Atemporal</span><span class="marquee-sep">&loz;</span>
+    <span class="marquee-item">Edici&oacute;n Limitada</span><span class="marquee-sep">&loz;</span>
+    <span class="marquee-item">Par&iacute;s &middot; Mil&aacute;n &middot; Madrid</span>
+  </div>
+</div>
+
+<section id="collections">
+  <div class="coll-header reveal">
+    <div>
+      <p class="section-label">Primavera / Verano 2026</p>
+      <h2 class="section-title">Las <em>Colecciones</em></h2>
+    </div>
+    <div class="coll-tabs">
+      <button class="tab active">Todo</button>
+      <button class="tab">Mujer</button>
+      <button class="tab">Hombre</button>
+      <button class="tab">Accesorios</button>
+    </div>
+  </div>
+  <div class="coll-grid">
+    <div class="ccard reveal">
+      <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600&q=80&fit=crop&crop=top" alt="Evening" class="ccard-img">
+      <div class="ccard-body"><p class="ccard-tag">Mujer &middot; Evening</p><p class="ccard-name">Ombre Noire</p><p class="ccard-price">Desde &euro;2.400</p></div>
+    </div>
+    <div class="ccard reveal">
+      <img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?w=600&q=80&fit=crop&crop=top" alt="Formal" class="ccard-img">
+      <div class="ccard-body"><p class="ccard-tag">Hombre &middot; Formal</p><p class="ccard-name">Sartoria Nera</p><p class="ccard-price">Desde &euro;1.950</p></div>
+    </div>
+    <div class="ccard reveal">
+      <img src="https://images.unsplash.com/photo-1485968579580-b6d095142e6e?w=600&q=80&fit=crop&crop=top" alt="Accesorios" class="ccard-img">
+      <div class="ccard-body"><p class="ccard-tag">Accesorios</p><p class="ccard-name">Signature Line</p><p class="ccard-price">Desde &euro;650</p></div>
+    </div>
+    <div class="ccard reveal">
+      <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=600&q=80&fit=crop&crop=top" alt="RTW" class="ccard-img">
+      <div class="ccard-body"><p class="ccard-tag">Mujer &middot; RTW</p><p class="ccard-name">Lumi&egrave;re Blanche</p><p class="ccard-price">Desde &euro;890</p></div>
+    </div>
+    <div class="ccard ccard--wide reveal">
+      <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=1000&q=80&fit=crop&crop=center" alt="Campaign" class="ccard-img">
+      <div class="ccard-body"><p class="ccard-tag">Campaign SS 2026</p><p class="ccard-name">Unison &mdash; Colecci&oacute;n Conjunta</p></div>
+    </div>
+    <div class="ccard reveal">
+      <img src="https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=600&q=80&fit=crop&crop=top" alt="Casual" class="ccard-img">
+      <div class="ccard-body"><p class="ccard-tag">Hombre &middot; Casual</p><p class="ccard-name">Quotidien Homme</p><p class="ccard-price">Desde &euro;480</p></div>
+    </div>
+    <div class="ccard reveal">
+      <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=600&q=80&fit=crop&crop=top" alt="Sport" class="ccard-img">
+      <div class="ccard-body"><p class="ccard-tag">Mujer &middot; Sport-Chic</p><p class="ccard-name">Quotidien Femme</p><p class="ccard-price">Desde &euro;420</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="brand-strip">
+  <div class="bs-item reveal"><p class="bs-num">18</p><p class="bs-label">Artesanos Maestros</p></div>
+  <div class="bs-item reveal"><p class="bs-num">52h</p><p class="bs-label">Horas por Pieza</p></div>
+  <div class="bs-item reveal"><p class="bs-num">100%</p><p class="bs-label">Materiales Nobles</p></div>
+</div>
+
+<section id="editorial">
+  <div class="ed-img reveal">
+    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=85&fit=crop" alt="Atelier">
+  </div>
+  <div class="ed-text">
+    <p class="section-label reveal">Nuestra Filosof&iacute;a</p>
+    <blockquote class="ed-quote reveal">"La moda m&aacute;s radical es aquella que no necesita gritar para ser vista."</blockquote>
+    <p class="ed-body reveal">KREMOD naci&oacute; de una contradicci&oacute;n hermosa: crear prendas de lujo para hombres y mujeres que no quieren verse iguales a nadie. Cada pieza sale del atelier con una identidad propia, un car&aacute;cter que quien la lleva termina de definir.</p>
+    <p class="ed-sign reveal">Kremod Atelier <small>Fundado en Madrid &middot; 2012</small></p>
+  </div>
+</section>
+
+<section id="featured">
+  <div class="feat-header reveal">
+    <p class="section-label">Piezas Estrella &middot; SS 2026</p>
+    <h2 class="section-title">Ella &amp; <em>&Eacute;l</em></h2>
+  </div>
+  <div class="feat-grid">
+    <div class="feat-card reveal">
+      <div class="feat-card-img">
+        <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?w=500&q=85&fit=crop&crop=top" alt="Robe">
+        <span class="feat-badge">Nuevo</span>
+      </div>
+      <div>
+        <p class="feat-gender">&#10022; Mujer</p>
+        <h3 class="feat-name">Robe <em>Obsidienne</em></h3>
+        <p class="feat-desc">Seda italiana de 22 momme. Corte asim&eacute;trico con ca&iacute;da perfecta y cierre artesanal.</p>
+        <p class="feat-price">&euro;4.800</p>
+        <div class="feat-actions">
+          <a href="#" class="btn-wine">Ver Pieza</a>
+          <a href="#" class="btn-outline-w">A&ntilde;adir a Lista</a>
+        </div>
+      </div>
+    </div>
+    <div class="feat-card reveal">
+      <div class="feat-card-img">
+        <img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?w=500&q=85&fit=crop&crop=top" alt="Manteau">
+        <span class="feat-badge">Nuevo</span>
+      </div>
+      <div>
+        <p class="feat-gender">&#10022; Hombre</p>
+        <h3 class="feat-name">Manteau <em>Soir&eacute;e</em></h3>
+        <p class="feat-desc">Lana cashmere doble faz de Biella. El abrigo que define la noche.</p>
+        <p class="feat-price">&euro;5.200</p>
+        <div class="feat-actions">
+          <a href="#" class="btn-wine">Ver Pieza</a>
+          <a href="#" class="btn-outline-w">A&ntilde;adir a Lista</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="lookbook">
+  <div class="look-header reveal">
+    <div>
+      <p class="section-label">SS 2026</p>
+      <h2 class="section-title"><em>Lookbook</em></h2>
+    </div>
+  </div>
+  <div class="look-grid">
+    <div class="look-item reveal"><img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=400&q=80&fit=crop&crop=top" alt="Look 01"></div>
+    <div class="look-item reveal"><img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?w=400&q=80&fit=crop&crop=top" alt="Look 02"></div>
+    <div class="look-item reveal"><img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400&q=80&fit=crop&crop=top" alt="Look 03"></div>
+    <div class="look-item reveal"><img src="https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=400&q=80&fit=crop&crop=top" alt="Look 04"></div>
+    <div class="look-item reveal"><img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=400&q=80&fit=crop&crop=top" alt="Look 05"></div>
+  </div>
+</section>
+
+<section id="newsletter">
+  <div class="nl-inner reveal">
+    <p class="nl-label">Acceso Exclusivo</p>
+    <h2 class="nl-title">El C&iacute;rculo <em>Kremod</em></h2>
+    <p class="nl-sub">Acceso anticipado a colecciones e invitaciones a desfiles privados.</p>
+    <div class="nl-form">
+      <input type="email" placeholder="tu@correo.com">
+      <button type="button">Unirse</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <a href="#" class="f-logo">KREMOD</a>
+      <p class="f-tag">Haute couture para quienes no necesitan seguir a nadie.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Mujer</h4>
+      <ul>
+        <li><a href="#">Evening Wear</a></li>
+        <li><a href="#">Ready to Wear</a></li>
+        <li><a href="#">Accesorios</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Hombre</h4>
+      <ul>
+        <li><a href="#">Trajes</a></li>
+        <li><a href="#">Abrigos</a></li>
+        <li><a href="#">Casual</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Kremod</h4>
+      <ul>
+        <li><a href="#">Atelier</a></li>
+        <li><a href="#">Boutiques</a></li>
+        <li><a href="#">Contacto</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">&copy; 2026 KREMOD Maison de Mode. Todos los derechos reservados.</p>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('.tab').forEach(function(t){
+  t.addEventListener('click',function(){
+    document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('active');});
+    t.classList.add('active');
+  });
+});
+var obs=new IntersectionObserver(function(entries){
+  entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');obs.unobserve(e.target);}});
+},{threshold:0.08});
+document.querySelectorAll('.reveal').forEach(function(r){obs.observe(r);});
+</script>
+</body>
+</html>
